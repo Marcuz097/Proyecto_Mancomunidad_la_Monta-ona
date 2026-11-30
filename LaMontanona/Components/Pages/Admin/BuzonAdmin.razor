@@ -1,0 +1,176 @@
+﻿@page "/admin/buzon"
+@attribute [Authorize(Roles = "Admin,Guardabosque")]
+@inject ApplicationDbContext Db
+
+<PageTitle>Administrar buzón · La Montañona</PageTitle>
+
+<section class="s">
+    <div class="wrap">
+        <div class="page-h">
+            <div>
+                <h2>Buzón de Quejas y Denuncias</h2>
+                <p>Revisa y administra las comunicaciones recibidas por la ciudadanía.</p>
+            </div>
+        </div>
+
+        <div class="buzon-filtros">
+            <label>
+                Filtrar por estado:
+                <select class="buzon-input" @bind="Filtro" @bind:after="Cargar">
+                    <option value="Todos">Todos</option>
+                    <option value="Pendiente">Pendientes</option>
+                    <option value="En revisión">En revisión</option>
+                    <option value="Atendido">Atendidos</option>
+                    <option value="Cerrado">Cerrados</option>
+                </select>
+            </label>
+
+            <button class="boton cont" @onclick="Cargar">Actualizar</button>
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(Error))
+        {
+            <p class="buzon-error">@Error</p>
+        }
+
+        @if (Cargando)
+        {
+            <p>Cargando comunicaciones...</p>
+        }
+        else if (Registros.Count == 0)
+        {
+            <div class="buzon-vacio">
+                <h3>No hay comunicaciones</h3>
+                <p>No se encontraron registros con el filtro seleccionado.</p>
+            </div>
+        }
+        else
+        {
+            <div class="buzon-lista">
+                @foreach (var item in Registros)
+                {
+                    <article class="buzon-registro" @key="item.Id">
+                        <div class="buzon-registro-cabecera">
+                            <div>
+                                <span class="buzon-etiqueta">@item.Tipo</span>
+                                <h3>@item.Asunto</h3>
+                                <small>
+                                    Código: BQ-@item.Id.ToString("D5")
+                                    · @item.FechaRecepcion.ToLocalTime().ToString("dd/MM/yyyy HH:mm")
+                                </small>
+                            </div>
+                            <strong class="buzon-estado">@item.Estado</strong>
+                        </div>
+
+                        <p class="buzon-descripcion">@item.Descripcion</p>
+
+                        <div class="buzon-datos">
+                            <span><b>Comunidad:</b> @(string.IsNullOrWhiteSpace(item.Comunidad) ? "No indicada" : item.Comunidad)</span>
+                            <span><b>Nombre:</b> @(item.Anonimo ? "Anónimo" : (item.Nombre ?? "No indicado"))</span>
+                            <span><b>Correo:</b> @(item.Anonimo ? "No proporcionado" : (item.Correo ?? "No indicado"))</span>
+                            <span><b>Teléfono:</b> @(item.Anonimo ? "No proporcionado" : (item.Telefono ?? "No indicado"))</span>
+                        </div>
+
+                        <div class="buzon-gestion">
+                            <label class="buzon-label">Estado</label>
+                            <select class="buzon-input" @bind="item.Estado">
+                                <option value="Pendiente">Pendiente</option>
+                                <option value="En revisión">En revisión</option>
+                                <option value="Atendido">Atendido</option>
+                                <option value="Cerrado">Cerrado</option>
+                            </select>
+
+                            <label class="buzon-label">Respuesta o nota de gestión</label>
+                            <textarea class="buzon-input"
+                                      @bind="item.Respuesta"
+                                      maxlength="2000"
+                                      rows="3"
+                                      placeholder="Escribe una respuesta o nota sobre la atención..."></textarea>
+
+                            <button class="boton ambar"
+                                    disabled="@GuardandoId.HasValue"
+                                    @onclick="() => Guardar(item)">
+                                @(GuardandoId == item.Id ? "Guardando..." : "Guardar cambios")
+                            </button>
+                        </div>
+                    </article>
+                }
+            </div>
+        }
+    </div>
+</section>
+
+@code {
+    private List<QuejaDenuncia> Registros = new();
+    private string Filtro = "Todos";
+    private bool Cargando = true;
+    private int? GuardandoId;
+    private string? Error;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await Cargar();
+    }
+
+    private async Task Cargar()
+    {
+        Cargando = true;
+        Error = null;
+
+        try
+        {
+            var consulta = Db.QuejasDenuncias.AsNoTracking();
+
+            if (Filtro != "Todos")
+                consulta = consulta.Where(x => x.Estado == Filtro);
+
+            Registros = await consulta
+                .OrderByDescending(x => x.FechaRecepcion)
+                .Take(300)
+                .ToListAsync();
+        }
+        catch
+        {
+            Error = "No se pudieron cargar las comunicaciones.";
+        }
+        finally
+        {
+            Cargando = false;
+        }
+    }
+
+    private async Task Guardar(QuejaDenuncia item)
+    {
+        if (GuardandoId.HasValue) return;
+
+        GuardandoId = item.Id;
+        Error = null;
+
+        try
+        {
+            var registro = await Db.QuejasDenuncias
+                .FirstOrDefaultAsync(x => x.Id == item.Id);
+
+            if (registro is null)
+            {
+                Error = "No se encontró el registro seleccionado.";
+                return;
+            }
+
+            registro.Estado = item.Estado;
+            registro.Respuesta = item.Respuesta?.Trim();
+            registro.FechaActualizacion = DateTime.UtcNow;
+
+            await Db.SaveChangesAsync();
+            await Cargar();
+        }
+        catch
+        {
+            Error = "No se pudieron guardar los cambios.";
+        }
+        finally
+        {
+            GuardandoId = null;
+        }
+    }
+}
