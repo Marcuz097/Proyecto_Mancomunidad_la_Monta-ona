@@ -1,0 +1,216 @@
+﻿@page "/buzon"
+@inject ApplicationDbContext Db
+@inject INotificacionService Notificaciones
+
+<PageTitle>Buzón de Quejas y Denuncias · La Montañona</PageTitle>
+
+<PageBanner Migaja="Participación ciudadana"
+            Titulo="Buzón de Quejas y Denuncias"
+            Subtitulo="Tu voz es importante. Comparte tus inquietudes, propuestas o denuncias con la Mancomunidad La Montañona."
+            Imagen="/img/login-bg.jpg"
+            Posicion="center 50%" />
+
+<section class="s">
+    <div class="wrap buzon-publico">
+
+        <div class="buzon-info">
+            <h2>Un espacio para escucharte</h2>
+            <p>
+                Este espacio está disponible para que las comunidades,
+                habitantes y visitantes puedan comunicarse con la
+                Mancomunidad.
+            </p>
+
+            <div class="buzon-tipos">
+                <article>
+                    <span>📩</span>
+                    <h3>Quejas</h3>
+                    <p>Expresa inconformidades sobre servicios, atención o situaciones que necesiten revisión.</p>
+                </article>
+
+                <article>
+                    <span>📢</span>
+                    <h3>Denuncias</h3>
+                    <p>Comunica posibles irregularidades o situaciones que afecten a las comunidades.</p>
+                </article>
+
+                <article>
+                    <span>💡</span>
+                    <h3>Sugerencias</h3>
+                    <p>Comparte ideas para mejorar el trabajo de la Mancomunidad.</p>
+                </article>
+            </div>
+
+            <div class="buzon-aviso">
+                <strong>Tu privacidad importa</strong>
+                <p>
+                    Puedes enviar tu comunicación de forma anónima.
+                    Si proporcionas tus datos de contacto, la Mancomunidad
+                    podrá comunicarse contigo cuando sea necesario.
+                </p>
+            </div>
+        </div>
+
+        <div class="buzon-formulario">
+            @if (!string.IsNullOrWhiteSpace(CodigoGenerado))
+            {
+                <div class="buzon-exito">
+                    <h2>¡Mensaje recibido!</h2>
+                    <p>Tu comunicación fue registrada correctamente.</p>
+                    <p>Guarda este código como comprobante:</p>
+                    <strong class="buzon-codigo">@CodigoGenerado</strong>
+                    <p>La Mancomunidad revisará tu comunicación.</p>
+                    <button class="boton cont" @onclick="NuevoMensaje">
+                        Enviar otro mensaje
+                    </button>
+                </div>
+            }
+            else
+            {
+                <h2>Enviar una comunicación</h2>
+                <p>Completa los siguientes datos para enviar tu mensaje.</p>
+
+                <EditForm Model="Formulario" OnValidSubmit="Enviar">
+                    <DataAnnotationsValidator />
+                    <ValidationSummary />
+
+                    <label class="buzon-label">Tipo de comunicación *</label>
+                    <InputSelect class="buzon-input" @bind-Value="Formulario.Tipo">
+                        <option value="Queja">Queja</option>
+                        <option value="Denuncia">Denuncia</option>
+                        <option value="Sugerencia">Sugerencia</option>
+                        <option value="Solicitud">Solicitud</option>
+                    </InputSelect>
+
+                    <label class="buzon-label">Asunto *</label>
+                    <InputText class="buzon-input"
+                               @bind-Value="Formulario.Asunto"
+                               maxlength="150"
+                               placeholder="Escribe el asunto" />
+                    <ValidationMessage For="@(() => Formulario.Asunto)" />
+
+                    <label class="buzon-label">Descripción *</label>
+                    <InputTextArea class="buzon-input"
+                                   @bind-Value="Formulario.Descripcion"
+                                   maxlength="2000"
+                                   placeholder="Describe detalladamente tu queja, denuncia o sugerencia..." />
+                    <ValidationMessage For="@(() => Formulario.Descripcion)" />
+
+                    <label class="buzon-label">Comunidad o municipio</label>
+                    <InputText class="buzon-input"
+                               @bind-Value="Formulario.Comunidad"
+                               maxlength="150"
+                               placeholder="Ej. La Palma, San Ignacio..." />
+
+                    <div class="buzon-separador">
+                        <h3>Datos de contacto</h3>
+                        <small>Son opcionales.</small>
+                    </div>
+
+                    <label class="buzon-label">Nombre</label>
+                    <InputText class="buzon-input"
+                               @bind-Value="Formulario.Nombre"
+                               maxlength="120"
+                               disabled="@Formulario.Anonimo" />
+
+                    <label class="buzon-label">Correo electrónico</label>
+                    <InputText class="buzon-input"
+                               @bind-Value="Formulario.Correo"
+                               maxlength="120"
+                               disabled="@Formulario.Anonimo" />
+
+                    <label class="buzon-label">Teléfono</label>
+                    <InputText class="buzon-input"
+                               @bind-Value="Formulario.Telefono"
+                               maxlength="30"
+                               disabled="@Formulario.Anonimo" />
+
+                    <label class="buzon-check">
+                        <InputCheckbox @bind-Value="Formulario.Anonimo" />
+                        Deseo enviar mi comunicación de forma anónima.
+                    </label>
+
+                    @if (!string.IsNullOrWhiteSpace(Error))
+                    {
+                        <p class="buzon-error" role="alert">@Error</p>
+                    }
+
+                    <button type="submit"
+                            class="boton ambar full"
+                            disabled="@Guardando">
+                        @(Guardando ? "Enviando..." : "Enviar al buzón")
+                    </button>
+                </EditForm>
+            }
+        </div>
+    </div>
+</section>
+
+@code {
+    private QuejaDenuncia Formulario = new();
+    private bool Guardando;
+    private string? Error;
+    private string? CodigoGenerado;
+
+    private async Task Enviar()
+    {
+        if (Guardando) return;
+
+        Guardando = true;
+        Error = null;
+
+        try
+        {
+            if (Formulario.Anonimo)
+            {
+                Formulario.Nombre = null;
+                Formulario.Correo = null;
+                Formulario.Telefono = null;
+            }
+
+            Formulario.Asunto = Formulario.Asunto.Trim();
+            Formulario.Descripcion = Formulario.Descripcion.Trim();
+            Formulario.Comunidad = Formulario.Comunidad?.Trim();
+            Formulario.Nombre = Formulario.Nombre?.Trim();
+            Formulario.Correo = Formulario.Correo?.Trim();
+            Formulario.Telefono = Formulario.Telefono?.Trim();
+
+            Formulario.Estado = "Pendiente";
+            Formulario.FechaRecepcion = DateTime.UtcNow;
+
+            Db.QuejasDenuncias.Add(Formulario);
+            await Db.SaveChangesAsync();
+
+            CodigoGenerado = $"BQ-{Formulario.Id:D5}";
+
+            try
+            {
+                await Notificaciones.CrearParaRolesAsync(
+                    new[] { "Admin", "Guardabosque" },
+                    "Nueva comunicación en el buzón",
+                    $"Se recibió una nueva {Formulario.Tipo}: {Formulario.Asunto}. Código: {CodigoGenerado}",
+                    "/admin/buzon");
+            }
+            catch
+            {
+                // El registro ya está guardado; un fallo de notificaciones
+                // no debe impedir que el ciudadano reciba su comprobante.
+            }
+        }
+        catch (Exception)
+        {
+            Error = "No se pudo enviar el mensaje. Intenta nuevamente.";
+        }
+        finally
+        {
+            Guardando = false;
+        }
+    }
+
+    private void NuevoMensaje()
+    {
+        Formulario = new QuejaDenuncia();
+        CodigoGenerado = null;
+        Error = null;
+    }
+}

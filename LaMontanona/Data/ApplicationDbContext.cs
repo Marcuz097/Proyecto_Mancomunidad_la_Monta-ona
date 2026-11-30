@@ -18,6 +18,7 @@ public class ApplicationDbContext : IdentityDbContext<IdentityUser>
     public DbSet<Noticia> Noticias => Set<Noticia>();
     public DbSet<Alianza> Alianzas => Set<Alianza>();
     public DbSet<Notificacion> Notificaciones => Set<Notificacion>();
+    public DbSet<QuejaDenuncia> QuejasDenuncias => Set<QuejaDenuncia>();
     protected override void OnModelCreating(ModelBuilder b)
     {
         base.OnModelCreating(b);
