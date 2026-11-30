@@ -1,6 +1,5 @@
 @page "/"
 @implements IDisposable
-@inject IJSRuntime JS
 @rendermode InteractiveServer
 @using System.Text.Json
 @using System.Text.Json.Serialization
@@ -15,7 +14,7 @@
 
             <div class="portada-contenido">
 
-                <div class="portada-carrusel" aria-label="Galería de La Montañona">
+                <div class="portada-carrusel rv" aria-label="Galería de La Montañona">
 
                     <img src="/img/montanona-destino.jpg"
                          alt="Paisaje de La Montañona"
@@ -68,7 +67,7 @@
                 </div>
 
                 <!-- Botón separado del carrusel -->
-                <div class="bt portada-boton">
+                <div class="bt portada-boton rv d1">
                     <a class="boton prim" href="plan-de-trabajo">
                         Conoce el plan de trabajo
                         <svg class="i" viewBox="0 0 24 24">
@@ -81,7 +80,7 @@
 
         </div>
 
-        <div class="glass" id="observatorio" role="region" aria-labelledby="obs-t">
+        <div class="glass rv d2" id="observatorio" role="region" aria-labelledby="obs-t">
             <div class="obs-top">
                 <div>
                     <h3 id="obs-t">El Observatorio Informa</h3>
@@ -591,72 +590,6 @@
                 white-space: normal;
             }
     }
-
-    /* ==========================================
-       ANIMACIONES AL ENTRAR EN PANTALLA
-    ========================================== */
-
-    .home-reveal {
-        opacity: 0 !important;
-        transform: translateY(35px) !important;
-        transition: opacity .85s ease, transform .85s cubic-bezier(.2,.8,.2,1) !important;
-    }
-
-        .home-reveal.home-visible {
-            opacity: 1 !important;
-            transform: translateY(0) !important;
-        }
-
-        /* Elementos que entran desde los lados */
-        .home-reveal.desde-derecha {
-            transform: translateX(45px) !important;
-        }
-
-        .home-reveal.desde-izquierda {
-            transform: translateX(-45px) !important;
-        }
-
-            .home-reveal.desde-derecha.home-visible,
-            .home-reveal.desde-izquierda.home-visible {
-                transform: translateX(0) !important;
-            }
-
-    /* Separación entre tarjetas */
-    .atajos .atajo:nth-child(2),
-    .stats .st:nth-child(2),
-    .programas .pg:nth-child(2),
-    .noticias .nt:nth-child(2),
-    .logos .lg:nth-child(2) {
-        transition-delay: .12s !important;
-    }
-
-    .atajos .atajo:nth-child(3),
-    .stats .st:nth-child(3),
-    .programas .pg:nth-child(3),
-    .noticias .nt:nth-child(3),
-    .logos .lg:nth-child(3) {
-        transition-delay: .24s !important;
-    }
-
-    .atajos .atajo:nth-child(4),
-    .stats .st:nth-child(4),
-    .programas .pg:nth-child(4) {
-        transition-delay: .36s !important;
-    }
-
-    .programas .pg:nth-child(5) {
-        transition-delay: .48s !important;
-    }
-
-    /* Accesibilidad */
-    @@media (prefers-reduced-motion: reduce) {
-        .home-reveal,
-        .home-reveal.home-visible {
-            opacity: 1 !important;
-            transform: none !important;
-            transition: none !important;
-        }
-    }
 </style>
 
 @code {
@@ -845,12 +778,5 @@
     public void Dispose()
     {
         temporizadorCarrusel?.Dispose();
-    }
-    protected override async Task OnAfterRenderAsync(bool firstRender)
-    {
-        if (firstRender)
-        {
-            await JS.InvokeVoidAsync("iniciarAnimacionesHome");
-        }
     }
 }
