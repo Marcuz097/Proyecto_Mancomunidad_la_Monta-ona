@@ -11,7 +11,7 @@
     --hoja: #eef5f0;
     --linea: #d6e3da;
     --tinta: #16261e;
-    --suave: #5b6b62;++
+    --suave: #5b6b62;
     --acento: #2f7d4f;
 }
 
@@ -1746,6 +1746,7 @@ html[data-theme=dark] .kp b {
         border: 0;
     }
 
+
 /* ================= Panel de administración, mapa y denuncia ================= */
 .ad-grid {
     display: grid;
@@ -2919,75 +2920,82 @@ textarea.buzon-input {
     }
 }
 
+/* =========================================
+   CONTACTO DEL FOOTER - CORRECCION DEFINITIVA
+========================================= */
 
-
-/* CONTACTO EN UNA SOLA LINEA */
-.contacto-item {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 10px;
-    margin: 9px 0;
-    text-decoration: none;
-    color: inherit;
+footer.pie .footer-contacto {
     min-width: 0;
 }
 
-.contacto-icono {
-    width: 32px;
-    height: 32px;
-    min-width: 32px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 8px;
-    font-size: 16px;
-    background: rgba(255,255,255,.10);
-}
-
-    .contacto-icono.telefono {
-        color: #65b5ff;
+    footer.pie .footer-contacto .footer-contacto-item {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        gap: 12px !important;
+        margin: 0 0 12px !important;
+        padding: 0 !important;
+        text-align: left !important;
+        text-decoration: none !important;
     }
 
-    .contacto-icono.whatsapp {
-        color: #25d366;
+    footer.pie .footer-contacto .footer-contacto-icono {
+        display: inline-flex !important;
+        flex: 0 0 36px !important;
+        width: 36px !important;
+        min-width: 36px !important;
+        height: 36px !important;
+        align-items: center !important;
+        justify-content: center !important;
+        border-radius: 9px !important;
+        background: rgba(255,255,255,.10) !important;
+        font-size: 16px !important;
     }
 
-    .contacto-icono.correo {
-        color: #ffbd59;
+    footer.pie .footer-contacto .footer-contacto-texto {
+        display: flex !important;
+        flex: 1 1 auto !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        justify-content: center !important;
+        min-width: 0 !important;
+        width: auto !important;
+        gap: 2px !important;
     }
 
-    .contacto-icono.facebook {
-        color: #5898ff;
+        footer.pie .footer-contacto .footer-contacto-texto strong {
+            display: block !important;
+            margin: 0 !important;
+            color: #fff !important;
+            font-size: 13px !important;
+            line-height: 1.3 !important;
+        }
+
+        footer.pie .footer-contacto .footer-contacto-texto small {
+            display: block !important;
+            margin: 0 !important;
+            color: #b8cfc4 !important;
+            font-size: 11px !important;
+            line-height: 1.4 !important;
+            overflow-wrap: anywhere !important;
+        }
+
+    footer.pie .footer-contacto .telefono {
+        color: #65b5ff !important;
     }
 
-.contacto-item > span:last-child {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 5px;
-    min-width: 0;
-}
-
-.contacto-item strong {
-    font-size: 13px;
-    white-space: nowrap;
-}
-
-.contacto-item small {
-    font-size: 12px;
-    overflow-wrap: anywhere;
-    opacity: .8;
-}
-
-.contacto-item:hover {
-    opacity: .8;
-}
-
-@media (max-width: 600px) {
-    .contacto-item {
-        gap: 8px;
+    footer.pie .footer-contacto .whatsapp {
+        color: #25d366 !important;
     }
-}
 
+    footer.pie .footer-contacto .correo {
+        color: #ffbd59 !important;
+    }
+
+    footer.pie .footer-contacto .facebook {
+        color: #5898ff !important;
+    }
