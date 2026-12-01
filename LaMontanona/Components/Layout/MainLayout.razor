@@ -17,7 +17,7 @@
 <header class="cab" id="cab">
     <div class="wrap">
 
-        <a class="marca" href="" aria-label="La Montañona Mancomunidad · Inicio">
+        <a class="marca" href="/" aria-label="La Montañona Mancomunidad · Inicio">
             <LogoSvg Id="logoCab" />
         </a>
 
@@ -34,39 +34,68 @@
 
         <nav class="menu" id="menu" aria-label="Principal">
 
+            <!-- INICIO -->
             <div class="dd">
-                <NavLink href="" Match="NavLinkMatch.All">Inicio <span class="arr">▾</span></NavLink>
+                <NavLink href="/" Match="NavLinkMatch.All">
+                    Inicio <span class="arr">▾</span>
+                </NavLink>
+
                 <div class="dd-m">
                     <a href="/#programas">Programas</a>
-                    <a href="alianzas">Donantes</a>
-                    <a href="alianzas#convenios">Convenios de cooperación</a>
+                    <a href="/alianzas">Donantes</a>
+                    <a href="/alianzas#convenios">Convenios de cooperación</a>
                 </div>
             </div>
 
-            <NavLink href="plan-de-trabajo">Nuestro trabajo</NavLink>
+            <!-- NUESTRO TRABAJO -->
+            <NavLink href="/plan-de-trabajo">
+                Nuestro trabajo
+            </NavLink>
 
+            <!-- INSTITUCIÓN -->
             <div class="dd">
-                <a href="institucion">Institución <span class="arr">▾</span></a>
+                <a href="/institucion/marco-institucional">
+                    Institución <span class="arr">▾</span>
+                </a>
+
                 <div class="dd-m">
-                    <a href="institucion#marco">Marco institucional</a>
-                    <a href="institucion#salvaguarda">Sistemas salvaguarda</a>
-                    <a href="institucion#memorias">Memorias</a>
-                    <a href="institucion#convocatorias">Convocatorias</a>
-                    <a href="contacto">Contactos</a>
+                    <a href="/institucion/marco-institucional">
+                        Marco institucional
+                    </a>
+
+                    <a href="/institucion/salvaguardas">
+                        Sistemas de salvaguarda
+                    </a>
+
+                    <a href="/institucion/memorias">
+                        Memorias
+                    </a>
+
+                    <a href="/institucion/convocatorias">
+                        Convocatorias
+                    </a>
+
+                    <a href="/contacto">
+                        Contactos
+                    </a>
                 </div>
             </div>
 
-            <NavLink href="contacto">Contacto</NavLink>
+            <!-- CONTACTO -->
+            <NavLink href="/contacto">
+                Contacto
+            </NavLink>
 
+            <!-- OPCIONES DE USUARIOS AUTENTICADOS -->
             <AuthorizeView>
                 <Authorized>
 
-                    <NavLink href="notificaciones" class="nav-noti">
+                    <NavLink href="/notificaciones" class="nav-noti">
                         Notificaciones
                     </NavLink>
 
                     <AuthorizeView Roles="Admin,Guardabosque" Context="rol">
-                        <a href="admin">Panel</a>
+                        <a href="/admin">Panel</a>
                     </AuthorizeView>
 
                     <form method="post" action="/Identity/Account/Logout?returnUrl=%2F">
@@ -85,8 +114,9 @@
                 </NotAuthorized>
             </AuthorizeView>
 
-            <a class="den" href="buzon">
-				Buzon de Quejas y Denuncias
+            <!-- BUZÓN -->
+            <a class="den" href="/buzon">
+                Buzón de Quejas y Denuncias
             </a>
 
         </nav>
@@ -95,30 +125,55 @@
 
 @Body
 
+<!-- FOOTER -->
 <footer class="pie">
     <div class="wrap">
         <div class="cols">
+
+            <!-- IDENTIDAD -->
             <div>
-                <div class="lgf"><LogoSvg Id="logoPie" /></div>
-                <p>Protegemos el bosque, el agua y los medios de vida de las familias de la Mancomunidad.</p>
+                <div class="lgf">
+                    <LogoSvg Id="logoPie" />
+                </div>
+
+                <p>
+                    Protegemos el bosque, el agua y los medios de vida
+                    de las familias de la Mancomunidad.
+                </p>
             </div>
 
+            <!-- EXPLORA -->
             <div>
                 <h4>Explora</h4>
-                <a href="plan-de-trabajo">Plan de trabajo</a>
-                <a href="somos-rio-lempa">Somos Río Lempa</a>
-                <a href="alianzas">Alianzas</a>
+
+                <a href="/plan-de-trabajo">Plan de trabajo</a>
+                <a href="/institucion/marco-institucional">Institución</a>
+                <a href="/alianzas">Alianzas</a>
                 <a href="/#noticias">Noticias</a>
             </div>
 
+            <!-- PARTICIPA -->
             <div>
                 <h4>Participa</h4>
-                <a href="participantes/registro">Registro de participantes</a>
-                <a href="contacto#denuncia">Reportar un incidente</a>
-                <a href="guardabosques">Acceso de guardabosques</a>
+
+                <a href="/participantes/registro">
+                    Registro de participantes
+                </a>
+
+                <a href="/contacto#denuncia">
+                    Reportar un incidente
+                </a>
+
+                <a href="/guardabosques">
+                    Acceso de guardabosques
+                </a>
+
+                <a href="/buzon">
+                    Buzón de quejas y denuncias
+                </a>
             </div>
 
-            
+            <!-- CONTACTO -->
             <div class="footer-contacto">
                 <h4>Contacto</h4>
 
@@ -126,6 +181,7 @@
                     <span class="footer-contacto-icono telefono">
                         <i class="bi bi-telephone-fill"></i>
                     </span>
+
                     <span class="footer-contacto-texto">
                         <strong>Teléfono</strong>
                         <small>2301-2376</small>
@@ -133,11 +189,14 @@
                 </a>
 
                 <a href="https://wa.me/50368615665"
-                   target="_blank" rel="noopener noreferrer"
+                   target="_blank"
+                   rel="noopener noreferrer"
                    class="footer-contacto-item">
+
                     <span class="footer-contacto-icono whatsapp">
                         <i class="bi bi-whatsapp"></i>
                     </span>
+
                     <span class="footer-contacto-texto">
                         <strong>WhatsApp</strong>
                         <small>6861-5665</small>
@@ -146,9 +205,11 @@
 
                 <a href="mailto:salvaguardia@mlm.org.sv"
                    class="footer-contacto-item">
+
                     <span class="footer-contacto-icono correo">
                         <i class="bi bi-envelope-fill"></i>
                     </span>
+
                     <span class="footer-contacto-texto">
                         <strong>Salvaguardia</strong>
                         <small>salvaguardia@mlm.org.sv</small>
@@ -157,9 +218,11 @@
 
                 <a href="mailto:mancomunidadlamontañona@outlook.com"
                    class="footer-contacto-item">
+
                     <span class="footer-contacto-icono correo">
                         <i class="bi bi-envelope-fill"></i>
                     </span>
+
                     <span class="footer-contacto-texto">
                         <strong>Correo institucional</strong>
                         <small>mancomunidadlamontañona@outlook.com</small>
@@ -167,17 +230,21 @@
                 </a>
 
                 <a href="https://www.facebook.com/profile.php?id=100071721904785&amp;locale=es_LA"
-                   target="_blank" rel="noopener noreferrer"
+                   target="_blank"
+                   rel="noopener noreferrer"
                    class="footer-contacto-item">
+
                     <span class="footer-contacto-icono facebook">
                         <i class="bi bi-facebook"></i>
                     </span>
+
                     <span class="footer-contacto-texto">
                         <strong>Facebook</strong>
                         <small>Mancomunidad La Montañona</small>
                     </span>
                 </a>
             </div>
+
         </div>
 
         <div class="cp">
@@ -187,11 +254,13 @@
     </div>
 </footer>
 
+<!-- VISOR DE IMÁGENES -->
 <dialog id="visor" aria-label="Vista ampliada">
     <div class="vh">
         <strong id="visorTitulo"></strong>
         <button type="button" id="visorCerrar">Cerrar ✕</button>
     </div>
+
     <img id="visorFoto" src="" alt="Vista ampliada" />
 </dialog>
 
@@ -204,122 +273,125 @@
         z-index: 999;
     }
 
-    .cab .wrap {
-        max-width: 1360px !important;
-        height: auto !important;
-        min-height: 118px !important;
-        padding: 14px 28px !important;
-        display: flex !important;
-        align-items: center !important;
-        justify-content: space-between !important;
-        gap: 24px !important;
-    }
+        .cab .wrap {
+            max-width: 1360px !important;
+            height: auto !important;
+            min-height: 118px !important;
+            padding: 14px 28px !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            gap: 24px !important;
+        }
 
-    .cab .marca {
-        width: 225px !important;
-        min-width: 225px !important;
-        flex-shrink: 0 !important;
-        display: block !important;
-    }
+        .cab .marca {
+            width: 225px !important;
+            min-width: 225px !important;
+            flex-shrink: 0 !important;
+            display: block !important;
+        }
 
-    .cab .marca svg {
-        width: 100% !important;
-        height: auto !important;
-        display: block !important;
-    }
+            .cab .marca svg {
+                width: 100% !important;
+                height: auto !important;
+                display: block !important;
+            }
 
-    .cab nav.menu {
-        display: flex !important;
-        align-items: center !important;
-        justify-content: flex-end !important;
-        flex-wrap: nowrap !important;
-        gap: 8px !important;
-        margin-left: auto !important;
-    }
+        .cab nav.menu {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: flex-end !important;
+            flex-wrap: nowrap !important;
+            gap: 8px !important;
+            margin-left: auto !important;
+        }
 
-    .cab .dd {
-        position: relative !important;
-        display: inline-flex !important;
-        align-items: center !important;
-    }
+        .cab .dd {
+            position: relative !important;
+            display: inline-flex !important;
+            align-items: center !important;
+        }
 
-    .cab .dd > a,
-    .cab nav.menu > a {
-        padding: 9px 14px !important;
-        border-radius: 8px;
-        white-space: nowrap !important;
-        display: inline-flex !important;
-        align-items: center !important;
-        gap: 6px;
-        font-size: 0.96rem;
-    }
+            .cab .dd > a,
+            .cab nav.menu > a {
+                padding: 9px 14px !important;
+                border-radius: 8px;
+                white-space: nowrap !important;
+                display: inline-flex !important;
+                align-items: center !important;
+                gap: 6px;
+                font-size: 0.96rem;
+            }
 
-    .cab .dd .arr {
-        font-size: 0.74rem;
-        opacity: 0.8;
-        transition: transform 0.2s ease;
-    }
+            .cab .dd .arr {
+                font-size: 0.74rem;
+                opacity: 0.8;
+                transition: transform 0.2s ease;
+            }
 
-    .cab .dd:hover .arr {
-        transform: rotate(180deg);
-    }
+            .cab .dd:hover .arr {
+                transform: rotate(180deg);
+            }
 
-    .cab .dd-m {
-        display: none !important;
-        position: absolute !important;
-        top: 100% !important;
-        left: 0 !important;
-        min-width: 240px !important;
-        background: var(--card) !important;
-        border: 1px solid var(--linea) !important;
-        border-radius: 12px !important;
-        padding: 8px !important;
-        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35) !important;
-        flex-direction: column !important;
-        gap: 2px !important;
-        z-index: 1200 !important;
-    }
+        .cab .dd-m {
+            display: none !important;
+            position: absolute !important;
+            top: 100% !important;
+            left: 0 !important;
+            min-width: 240px !important;
+            background: var(--card) !important;
+            border: 1px solid var(--linea) !important;
+            border-radius: 12px !important;
+            padding: 8px !important;
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35) !important;
+            flex-direction: column !important;
+            gap: 2px !important;
+            z-index: 1200 !important;
+        }
 
-    .cab .dd:hover > .dd-m {
-        display: flex !important;
-    }
+        .cab .dd:hover > .dd-m {
+            display: flex !important;
+        }
 
-    .cab .dd-m a {
-        display: block !important;
-        width: 100% !important;
-        padding: 10px 14px !important;
-        border-radius: 8px !important;
-        color: var(--tinta) !important;
-        font-size: 0.9rem !important;
-        white-space: nowrap !important;
-        text-align: left !important;
-    }
+        .cab .dd-m a {
+            display: block !important;
+            width: 100% !important;
+            padding: 10px 14px !important;
+            border-radius: 8px !important;
+            color: var(--tinta) !important;
+            font-size: 0.9rem !important;
+            white-space: nowrap !important;
+            text-align: left !important;
+        }
 
-    .cab .dd-m a:hover {
-        background: var(--hoja) !important;
-        color: var(--verde) !important;
-    }
+            .cab .dd-m a:hover {
+                background: var(--hoja) !important;
+                color: var(--verde) !important;
+            }
 
-    .cab nav.menu a.acc,
-    .cab nav.menu button.acc,
-    .cab nav.menu a.den {
-        white-space: nowrap !important;
-        flex-shrink: 0 !important;
-    }
+        .cab nav.menu a.acc,
+        .cab nav.menu button.acc,
+        .cab nav.menu a.den {
+            white-space: nowrap !important;
+            flex-shrink: 0 !important;
+        }
 
     @@media (max-width: 1024px) {
         .cab nav.menu {
             display: none !important;
         }
-        .cab nav.menu.open {
-            display: flex !important;
-            flex-direction: column !important;
-            align-items: stretch !important;
-        }
+
+            .cab nav.menu.open {
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: stretch !important;
+            }
+
         .cab .dd {
             flex-direction: column !important;
             align-items: stretch !important;
         }
+
         .cab .dd-m {
             position: static !important;
             box-shadow: none !important;
