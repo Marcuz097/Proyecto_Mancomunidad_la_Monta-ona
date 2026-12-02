@@ -16,66 +16,25 @@
         </div>
 
         <div class="programas">
-            <article class="pg rv">
-                <span class="n">01</span>
-                <div class="ic">
-                    @* Sustituye por <img src="/img/logos/programa-bosque.png" alt="Logo" /> cuando tengas el mini logo *@
-                    <span>Mini logo</span>
-                </div>
-                <h3>Protección y conservación del bosque y la biodiversidad</h3>
-                <p>Manejo forestal sostenible, restauración ecológica y protección de zonas de recarga hídrica en el territorio.</p>
-                <span class="note">PG's involucrados</span>
-                <br /><br />
-                <a class="mas" href="plan-de-trabajo">Ver detalles →</a>
-            </article>
+            @for (var i = 0; i < Contenido.Programas.Length; i++)
+            {
+                var p = Contenido.Programas[i];
+                var delay = i % 3 == 1 ? "d1" : (i % 3 == 2 ? "d2" : "");
 
-            <article class="pg rv d1">
-                <span class="n">02</span>
-                <div class="ic">
-                    <span>Mini logo</span>
-                </div>
-                <h3>Restauración y producción sostenible</h3>
-                <p>Sistemas agropastoriles, agricultura sostenible y prácticas productivas amigables con el medio ambiente.</p>
-                <span class="note">PG's involucrados</span>
-                <br /><br />
-                <a class="mas" href="plan-de-trabajo">Ver detalles →</a>
-            </article>
-
-            <article class="pg rv d2">
-                <span class="n">03</span>
-                <div class="ic">
-                    <span>Mini logo</span>
-                </div>
-                <h3>Gobernanza para la gestión hídrica</h3>
-                <p>Fortalecimiento técnico, comunitario y administrativo para la gestión integral del agua en las microcuencas.</p>
-                <span class="note">PG's involucrados</span>
-                <br /><br />
-                <a class="mas" href="plan-de-trabajo">Ver detalles →</a>
-            </article>
-
-            <article class="pg rv">
-                <span class="n">04</span>
-                <div class="ic">
-                    <span>Mini logo</span>
-                </div>
-                <h3>Desarrollo económico local y turismo</h3>
-                <p>Impulso a emprendimientos rurales, cadenas de valor y turismo sostenible de naturaleza y montaña.</p>
-                <span class="note">PG's involucrados</span>
-                <br /><br />
-                <a class="mas" href="plan-de-trabajo">Ver detalles →</a>
-            </article>
-
-            <article class="pg rv d1">
-                <span class="n">05</span>
-                <div class="ic">
-                    <span>Mini logo</span>
-                </div>
-                <h3>Fortalecimiento institucional (SSAS)</h3>
-                <p>Implementación del Sistema de Salvaguarda Ambiental y Social, transparencia y capacidades organizativas.</p>
-                <span class="note">PG's involucrados</span>
-                <br /><br />
-                <a class="mas" href="plan-de-trabajo">Ver detalles →</a>
-            </article>
+                <article class="pg rv @delay">
+                    <span class="n">@((i + 1).ToString("D2"))</span>
+                    <div class="ic" aria-hidden="true">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="@p.Icono" />
+                        </svg>
+                    </div>
+                    <h3>@p.Titulo</h3>
+                    <p>@p.Resumen</p>
+                    <span class="note">PG's involucrados</span>
+                    <br /><br />
+                    <a class="mas" href="plan-de-trabajo">Ver detalles →</a>
+                </article>
+            }
         </div>
     </div>
 </section>

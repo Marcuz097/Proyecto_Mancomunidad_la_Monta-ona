@@ -6,10 +6,50 @@ public static class Contenido
 
     public static readonly Programa[] Programas =
     {
-        new("M12 21V8M12 8c-4 0-6-3-6-6 4 0 6 2 6 6zm0 4c4 0 6-3 6-6-4 0-6 2-6 6z", "Conservación forestal", "Protección del bosque, reforestación y manejo responsable del territorio.", "Protección del bosque, reforestación y manejo responsable del territorio para conservar la biodiversidad.", "/img/gigante-natural.jpg", "center", ["Protección del bosque", "Reforestación", "Manejo responsable del territorio"]),
-        new("M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z", "Gestión del agua", "Cuidado de fuentes, captación y acuerdos comunitarios para asegurar el recurso hídrico.", "Cuidado de fuentes, captación y acuerdos comunitarios para asegurar el acceso sostenible al recurso hídrico.", "/img/agua-el-salvador.jpg", "center", ["Cuidado de fuentes", "Captación de agua", "Acuerdos comunitarios"]),
-        new("M3 12c3-4 6-4 9 0s6 4 9 0M3 17c3-4 6-4 9 0s6 4 9 0", "Producción sostenible", "Sistemas agropastoriles y alternativas económicas compatibles con la conservación.", "Promoción de sistemas agropastoriles y alternativas económicas compatibles con la conservación del territorio.", "/img/fuente-vida.jpg", "center", ["Sistemas agropastoriles", "Alternativas económicas", "Producción compatible con la conservación"]),
-        new("M16 20v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2M9.5 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM17 10l2 2 3-3", "Participación comunitaria", "Organización, formación y liderazgo local para la gobernanza del territorio.", "Fortalecimiento de la organización, la formación y el liderazgo local para mejorar la gobernanza del territorio.", "/img/SRLAguayGobernanza.jpg", "center", ["Organización comunitaria", "Formación y liderazgo", "Gobernanza del territorio"]),
-        new("M4 20h16M6 20V8l6-4 6 4v12M9 12h6M9 16h6", "Turismo y desarrollo local", "Senderos, conocimientos locales y emprendimientos que generan beneficios compartidos.", "Desarrollo de senderos, valoración de conocimientos locales y emprendimientos que generan beneficios compartidos.", "/img/turismo-sendero.jpg", "center", ["Senderos locales", "Conocimientos locales", "Emprendimientos compartidos"])
+        new(
+            "M12 2L5 11h4l-3 6h12l-3-6h4L12 2zM12 17v5",
+            "Protección y conservación del bosque y la biodiversidad",
+            "Manejo forestal sostenible, restauración ecológica y protección de zonas de recarga hídrica en el territorio.",
+            "Protección del bosque, reforestación y manejo responsable del territorio para conservar la biodiversidad y las zonas de recarga hídrica.",
+            "/img/gigante-natural.jpg",
+            "center",
+            ["Protección del bosque y biodiversidad", "Reforestación y restauración ecológica", "Manejo responsable del territorio"]
+        ),
+        new(
+            "M12 21V8M12 8c-4 0-6-3-6-6 4 0 6 2 6 6zm0 4c4 0 6-3 6-6-4 0-6 2-6 6z",
+            "Restauración y producción sostenible",
+            "Sistemas agropastoriles, agricultura sostenible y prácticas productivas amigables con el medio ambiente.",
+            "Promoción de sistemas agropastoriles, agricultura sostenible y alternativas económicas compatibles con la conservación del territorio.",
+            "/img/fuente-vida.jpg",
+            "center",
+            ["Sistemas agropastoriles", "Agricultura sostenible", "Alternativas productivas amigables con el ambiente"]
+        ),
+        new(
+            "M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z",
+            "Gobernanza para la gestión hídrica",
+            "Fortalecimiento técnico, comunitario y administrativo para la gestión integral del agua en las microcuencas.",
+            "Cuidado de fuentes, fortalecimiento de juntas de agua y acuerdos comunitarios para asegurar la gestión integral del recurso hídrico.",
+            "/img/agua-el-salvador.jpg",
+            "center",
+            ["Cuidado de fuentes y microcuencas", "Fortalecimiento técnico y comunitario", "Acuerdos locales para la gestión hídrica"]
+        ),
+        new(
+            "M8 3l4 8 5-5 5 15H2L8 3z",
+            "Desarrollo económico local y turismo",
+            "Impulso a emprendimientos rurales, cadenas de valor y turismo sostenible de naturaleza y montaña.",
+            "Desarrollo de senderos, valoración de conocimientos locales y emprendimientos rurales que generan beneficios compartidos en el territorio.",
+            "/img/turismo-sendero.jpg",
+            "center",
+            ["Emprendimientos rurales y cadenas de valor", "Turismo sostenible de naturaleza y montaña", "Beneficios económicos compartidos"]
+        ),
+        new(
+            "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zM9 12l2 2 4-4",
+            "Fortalecimiento institucional (SSAS)",
+            "Implementación del Sistema de Salvaguarda Ambiental y Social, transparencia y capacidades organizativas.",
+            "Implementación del Sistema de Salvaguarda Ambiental y Social (SSAS), políticas de protección, transparencia y fortalecimiento organizativo.",
+            "/img/SRLAguayGobernanza.jpg",
+            "center",
+            ["Sistema de Salvaguarda Ambiental y Social (SSAS)", "Transparencia y rendición de cuentas", "Fortalecimiento organizativo y gobernanza"]
+        )
     };
 }
