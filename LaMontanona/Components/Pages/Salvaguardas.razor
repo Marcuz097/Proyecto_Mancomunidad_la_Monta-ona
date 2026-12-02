@@ -12,12 +12,32 @@
     <div class="wrap">
         <div class="h2w rv">
             <span class="eyebrow">Protección y responsabilidad</span>
-            <h2>Salvaguarda institucional</h2>
+            <h2>Sistema de salvaguarda ambiental y social</h2>
             <p>
                 La salvaguarda representa el compromiso de promover
                 espacios seguros, respetuosos y responsables durante
-                el desarrollo de las actividades institucionales.
+                el desarrollo de las actividades institucionales y territoriales.
             </p>
+        </div>
+
+        <div class="programas" style="margin-bottom: 36px;">
+            <article class="pg rv">
+                <span class="n">01</span>
+                <h3>Sistema de Salvaguarda Ambiental y Social (SSAS)</h3>
+                <p>
+                    Marco de gestión destinado a prevenir y mitigar riesgos ambientales y sociales,
+                    garantizando la sostenibilidad de las intervenciones y el respeto a los medios de vida locales.
+                </p>
+            </article>
+
+            <article class="pg rv d1">
+                <span class="n">02</span>
+                <h3>Política de salvaguarda contra el acoso, abuso, explotación y trata de personas</h3>
+                <p>
+                    Compromiso institucional de tolerancia cero frente a cualquier forma de violencia,
+                    discriminación, acoso, abuso, explotación o trata de personas hacia comunidades, participantes y personal.
+                </p>
+            </article>
         </div>
 
         <div class="al">
@@ -46,17 +66,15 @@
             </article>
         </div>
 
-        <div class="band">
-            <div>
+        <div class="buzon-cta rv">
+            <div class="buzon-txt">
+                <span class="buzon-tag">Canal confidencial</span>
                 <h2>¿Necesitas comunicar una situación?</h2>
-                <p>Puedes utilizar nuestro buzón de quejas y denuncias.</p>
+                <p>Puedes utilizar nuestro buzón de quejas, sugerencias y denuncias ciudadanas de forma segura.</p>
             </div>
-
-            <div class="ct">
-                <a class="boton ambar" href="/buzon">
-                    Ir al buzón
-                </a>
-            </div>
+            <a class="boton ambar" href="contacto#denuncia">
+                Ir al buzón →
+            </a>
         </div>
 
         <p class="note">
@@ -65,3 +83,52 @@
         </p>
     </div>
 </section>
+
+<style>
+    .buzon-cta {
+        background: linear-gradient(110deg, #1f5c3a, #14463a 58%, #16708c);
+        color: #fff;
+        border-radius: 24px;
+        padding: 40px 44px;
+        margin: 48px 0 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 28px;
+        flex-wrap: wrap;
+        box-shadow: 0 20px 44px rgba(14, 47, 58, 0.28);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .buzon-txt {
+        max-width: 620px;
+    }
+
+    .buzon-tag {
+        display: inline-block;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #bfe6a0;
+        margin-bottom: 8px;
+    }
+
+    .buzon-cta h2 {
+        font-size: clamp(1.5rem, 2.8vw, 2rem);
+        margin: 0 0 8px;
+        color: #fff;
+    }
+
+    .buzon-cta p {
+        margin: 0;
+        color: #d3e9dc;
+        font-size: 1rem;
+    }
+
+    @@media (max-width: 768px) {
+        .buzon-cta {
+            padding: 28px 24px;
+        }
+    }
+</style>
