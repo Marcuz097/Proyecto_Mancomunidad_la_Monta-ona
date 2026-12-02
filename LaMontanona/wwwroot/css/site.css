@@ -47,7 +47,6 @@ body {
     margin: 0;
     font: 1rem/1.6 'Public Sans',system-ui,sans-serif;
     color: var(--tinta);
-    background: var(--papel)
 }
 
 h1, h2, h3 {
@@ -2920,6 +2919,124 @@ textarea.buzon-input {
     }
 }
 
+/* ==========================================
+   TARJETA DE SALVAGUARDAS - DISEÑO MODERNO
+   ========================================== */
+
+section.s.alt .wrap > .band {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 30px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    margin: 50px auto 35px !important;
+    padding: 38px 42px !important;
+    background: linear-gradient(120deg, #ffffff 0%, #f3f8f4 100%) !important;
+    border: 1px solid #dce9df !important;
+    border-left: 7px solid #276749 !important;
+    border-radius: 18px !important;
+    box-shadow: 0 10px 30px rgba(31, 76, 49, .09) !important;
+    overflow: hidden !important;
+}
+
+    /* Decoración circular */
+    section.s.alt .wrap > .band::after {
+        content: "" !important;
+        position: absolute !important;
+        width: 190px !important;
+        height: 190px !important;
+        right: 150px !important;
+        top: -110px !important;
+        border-radius: 50% !important;
+        background: rgba(39, 103, 73, .045) !important;
+        pointer-events: none !important;
+    }
+
+    /* Contenido */
+    section.s.alt .wrap > .band > div:first-child {
+        position: relative !important;
+        z-index: 1 !important;
+        flex: 1 !important;
+    }
+
+    /* Título */
+    section.s.alt .wrap > .band h2 {
+        color: #20583a !important;
+        font-size: clamp(1.3rem, 2.5vw, 1.8rem) !important;
+        font-weight: 800 !important;
+        line-height: 1.3 !important;
+        margin: 0 0 12px !important;
+        letter-spacing: -.4px !important;
+    }
+
+    /* Descripción */
+    section.s.alt .wrap > .band p {
+        color: #66776b !important;
+        font-size: 1rem !important;
+        line-height: 1.75 !important;
+        margin: 0 !important;
+        max-width: 580px !important;
+    }
+
+    /* Área del botón */
+    section.s.alt .wrap > .band .ct {
+        position: relative !important;
+        z-index: 2 !important;
+        flex-shrink: 0 !important;
+        display: flex !important;
+        align-items: center !important;
+    }
+
+    /* Botón */
+    section.s.alt .wrap > .band a.boton.ambar {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 10px !important;
+        min-width: 165px !important;
+        padding: 15px 25px !important;
+        background: linear-gradient(135deg, #e99a43, #d97925) !important;
+        color: #ffffff !important;
+        border: none !important;
+        border-radius: 10px !important;
+        font-size: .96rem !important;
+        font-weight: 750 !important;
+        text-decoration: none !important;
+        box-shadow: 0 6px 16px rgba(217, 121, 37, .24) !important;
+        transition: all .25s ease !important;
+    }
+
+        section.s.alt .wrap > .band a.boton.ambar:hover {
+            background: linear-gradient(135deg, #d97925, #bd641d) !important;
+            color: #ffffff !important;
+            transform: translateY(-3px) !important;
+            box-shadow: 0 10px 20px rgba(217, 121, 37, .30) !important;
+        }
+
+/* Adaptación móvil */
+@media (max-width: 700px) {
+    section.s.alt .wrap > .band {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 24px !important;
+        padding: 28px 24px !important;
+        margin: 35px auto 25px !important;
+    }
+
+        section.s.alt .wrap > .band .ct {
+            width: 100% !important;
+        }
+
+        section.s.alt .wrap > .band a.boton.ambar {
+            width: 100% !important;
+            box-sizing: border-box !important;
+        }
+}
+
+
 /* =========================================
    CONTACTO DEL FOOTER - CORRECCION DEFINITIVA
 ========================================= */
@@ -2999,3 +3116,4 @@ footer.pie .footer-contacto {
     footer.pie .footer-contacto .facebook {
         color: #5898ff !important;
     }
+
