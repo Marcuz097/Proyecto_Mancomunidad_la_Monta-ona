@@ -164,34 +164,6 @@
     </div>
 </section>
 
-<section class="s" id="plan">
-    <div class="wrap">
-        <div class="h2w rv">
-            <span class="eyebrow">Plan de trabajo</span>
-            <h2>Cinco programas, un mismo territorio</h2>
-            <p>Cada programa une conservación, producción y gobernanza para que el territorio y las familias mejoren juntos.</p>
-        </div>
-        <div class="programas">
-            @for (var i = 0; i < Contenido.Programas.Length; i++)
-            {
-                var p = Contenido.Programas[i];
-                <article class="pg rv">
-                    <span class="n">@((i + 1).ToString("00"))</span>
-                    <div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="@p.Icono" /></svg></div>
-                    <h3>@p.Titulo</h3>
-                    <p>@p.Resumen</p>
-                    <a class="mas" href="plan-de-trabajo">Conocer programa <svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
-                </article>
-            }
-            <article class="pg cta rv">
-                <h3>Un solo plan, cinco programas</h3>
-                <p>Conservación, producción y gobernanza trabajando juntas.</p>
-                <a class="mas" href="plan-de-trabajo">Ver plan de trabajo completo</a>
-            </article>
-        </div>
-    </div>
-</section>
-
 <section class="s alt" id="rio">
     <div class="wrap feat">
         <div class="ph rv" data-zoom="/img/agua-el-salvador.jpg" data-titulo="Aquí está el agua que da vida a El Salvador">
