@@ -1,7 +1,7 @@
 ﻿@page "/alianzas"
 @inject ApplicationDbContext Db
 
-<PageTitle>Alianzas · Mancomunidad La Montañona</PageTitle>
+<PageTitle>Alianzas y convenios · Mancomunidad La Montañona</PageTitle>
 
 <PageBanner Migaja="Alianzas"
             Titulo="Convenios y alianzas"
@@ -10,7 +10,7 @@
 
 <section class="s alt">
     <div class="wrap">
-        <div class="h2w rv">
+        <div class="h2w">
             <span class="eyebrow">Quiénes nos acompañan</span>
             <h2>Nuestras alianzas</h2>
         </div>
@@ -18,24 +18,71 @@
         {
             <p class="meta">Pronto compartiremos aquí a las organizaciones aliadas.</p>
         }
-        <div class="al">
+        <div class="aln-grid">
             @for (var i = 0; i < alianzas.Count; i++)
             {
                 var a = alianzas[i];
-                <article class="ac rv @(i % 3 == 1 ? "d1" : i % 3 == 2 ? "d2" : "")">
-                    <div class="lo">
+                var url = EnlaceDe(a.Nombre);
+                <article class="aln-card" style="animation-delay:@(i * 70)ms">
+                    <div class="aln-logo">
                         @if (a.RutaLogo is not null)
                         {
-                            <img src="@a.RutaLogo" alt="@a.Nombre" style="max-height:74px;max-width:100%;object-fit:contain" />
+                            <img src="@a.RutaLogo" alt="@a.Nombre" />
+                        }
+                        else if (url is not null)
+                        {
+                            <img src="@Favicon(url)" alt="" />
                         }
                         else
                         {
-
-                            @a.Nombre
+                            <span class="aln-ini">@Iniciales(a.Nombre)</span>
                         }
                     </div>
+                    <span class="aln-tag">Alianza</span>
                     <h3>@a.Nombre</h3>
                     <p>@a.Descripcion</p>
+                    @if (url is not null)
+                    {
+                        <a class="aln-link" href="@url" target="_blank" rel="noopener noreferrer">
+                            Visitar sitio
+                            <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" /></svg>
+                        </a>
+                        <span class="aln-dom">@Dominio(url)</span>
+                    }
+                </article>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="s">
+    <div class="wrap">
+        <div class="h2w">
+            <span class="eyebrow">Acuerdos vigentes</span>
+            <h2>Nuestros convenios</h2>
+        </div>
+        <div class="aln-conv">
+            @for (var i = 0; i < Convenios.Length; i++)
+            {
+                var c = Convenios[i];
+                var url = Seguro(c.Url);
+                <article class="aln-fila" style="animation-delay:@(i * 70)ms">
+                    <div>
+                        <h3>@c.Titulo</h3>
+                        <span class="con">@c.Con</span>
+                        <p>@c.Descripcion</p>
+                    </div>
+                    @if (url is not null)
+                    {
+                        <a class="aln-link" href="@url" target="_blank" rel="noopener noreferrer">
+                            Ver convenio
+                            <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" /></svg>
+                        </a>
+                    }
+                    else
+                    {
+                        <span class="aln-sinlink">Enlace por confirmar</span>
+                    }
                 </article>
             }
         </div>
@@ -55,9 +102,56 @@
 </section>
 
 @code {
+    // ╔══════════════════════════════════════════════════════════════╗
+    // ║  ✏️  ESTO ES LO ÚNICO QUE TENGO QUE EDITAR ESTEFANI          ║
+    // ╚══════════════════════════════════════════════════════════════╝
+
+    // 1) LINKS DE LAS ALIANZAS
+    //    A la izquierda: el nombre EXACTO como sale en la tarjeta.
+    //    A la derecha: el link completo (empieza con https://).
+    //    Si no tienes el link todavía, borra esa línea o déjalo vacío "".
+    static readonly Dictionary<string, string> Enlaces = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["ACACYPAC"] = "https://acacypac.coop/",   // ← pega aquí el link
+        ["Gobiernos locales"] = "https://foroalc2030.cepal.org/2021/es/actores/gobiernos-locales",   // ← pega aquí el link
+        ["Cooperación técnica"] = "https://www.cepal.org/es/cooperacion-tecnica",   // ← pega aquí el link
+    };
+
+    // 2) CONVENIOS
+    //    Una línea por convenio: new("Título", "Con quién", "Descripción", "link"),
+    //    Los 3 de abajo son EJEMPLOS con lo que nos dijeron. Cámbialos o bórralos.
+    static readonly Convenio[] Convenios =
+    {
+        new("Protección del bosque", "Mesa de Propietarios del Bosque",
+            "Coordinación para acordar prioridades y actuar en conjunto en el macizo forestal de La Montañona.", ""),
+        new("Gestión hídrica", "Juntas de agua y gobiernos locales",
+            "Mejora de los sistemas comunitarios, protección de zonas de recarga y manejo de aguas residuales.", ""),
+        new("Turismo responsable", "Comités de desarrollo turístico",
+            "Turismo sostenible que genere oportunidades para las familias y cuide el patrimonio natural y cultural.", ""),
+    };
+
+    // ───────────── de aquí para abajo NO se toca ─────────────
+    record Convenio(string Titulo, string Con, string Descripcion, string Url);
+
     List<Alianza> alianzas = new();
 
     protected override async Task OnInitializedAsync() =>
         alianzas = await Db.Alianzas.AsNoTracking().Where(a => a.Publicada)
             .OrderBy(a => a.Orden).ThenBy(a => a.Nombre).ToListAsync();
+
+    // Solo se aceptan links http/https válidos
+    static string? Seguro(string? u) =>
+        Uri.TryCreate(u, UriKind.Absolute, out var x) && (x.Scheme == Uri.UriSchemeHttps || x.Scheme == Uri.UriSchemeHttp)
+            ? x.ToString() : null;
+
+    static string? EnlaceDe(string nombre) =>
+        Enlaces.TryGetValue(nombre, out var u) ? Seguro(u) : null;
+
+    static string Dominio(string url) => new Uri(url).Host.Replace("www.", "");
+
+    static string Favicon(string url) =>
+        $"https://www.google.com/s2/favicons?domain={new Uri(url).Host}&sz=64";
+
+    static string Iniciales(string nombre) =>
+        string.Concat(nombre.Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(p => char.ToUpperInvariant(p[0])));
 }
