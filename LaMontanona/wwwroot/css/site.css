@@ -3117,3 +3117,210 @@ footer.pie .footer-contacto {
         color: #5898ff !important;
     }
 
+/* ===== Alianzas y convenios (nuevo) ===== */
+.aln-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill,minmax(270px,1fr));
+    gap: 22px
+}
+
+.aln-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 24px;
+    background: var(--card);
+    border: 1px solid var(--linea);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s;
+    animation: alnIn .6s ease both
+}
+
+    .aln-card::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto 0;
+        height: 4px;
+        background: linear-gradient(90deg,var(--verde),var(--rio));
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform .4s ease
+    }
+
+    .aln-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 22px 44px -22px rgba(14,47,58,.35);
+        border-color: var(--verde-2)
+    }
+
+        .aln-card:hover::before {
+            transform: scaleX(1)
+        }
+
+.aln-logo {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    background: var(--hoja);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border: 1px solid var(--linea)
+}
+
+    .aln-logo img {
+        max-width: 70%;
+        max-height: 70%;
+        object-fit: contain
+    }
+
+.aln-ini {
+    font: 600 1.35rem 'Fraunces',Georgia,serif;
+    color: var(--verde)
+}
+
+.aln-tag {
+    align-self: flex-start;
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--verde);
+    background: var(--hoja);
+    padding: 4px 10px;
+    border-radius: 999px
+}
+
+.aln-card h3 {
+    font-size: 1.2rem
+}
+
+.aln-card p {
+    margin: 0;
+    color: var(--suave);
+    font-size: .95rem;
+    flex: 1
+}
+
+.aln-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    align-self: flex-start;
+    margin-top: 4px;
+    padding: 9px 16px;
+    border-radius: 999px;
+    background: var(--verde);
+    color: #fff;
+    font-weight: 600;
+    font-size: .88rem;
+    text-decoration: none;
+    transition: gap .25s,background .25s
+}
+
+    .aln-link:hover {
+        background: var(--rio);
+        gap: 12px
+    }
+
+    .aln-link svg {
+        width: 16px;
+        height: 16px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round
+    }
+
+.aln-dom {
+    color: var(--suave);
+    font-size: .78rem
+}
+
+.aln-sinlink {
+    color: var(--suave);
+    font-size: .8rem;
+    font-style: italic
+}
+
+.aln-conv {
+    display: grid;
+    gap: 14px;
+    counter-reset: conv
+}
+
+.aln-fila {
+    counter-increment: conv;
+    display: grid;
+    grid-template-columns: 56px 1fr auto;
+    gap: 20px;
+    align-items: center;
+    padding: 20px 24px;
+    background: var(--card);
+    border: 1px solid var(--linea);
+    border-radius: 18px;
+    transition: transform .3s,box-shadow .3s,border-color .3s;
+    animation: alnIn .6s ease both
+}
+
+    .aln-fila::before {
+        content: counter(conv,decimal-leading-zero);
+        font: 600 1.5rem 'Fraunces',Georgia,serif;
+        color: var(--rio);
+        opacity: .55
+    }
+
+    .aln-fila:hover {
+        transform: translateX(6px);
+        box-shadow: 0 16px 36px -20px rgba(14,47,58,.35);
+        border-color: var(--rio)
+    }
+
+    .aln-fila h3 {
+        font-size: 1.1rem;
+        margin-bottom: 2px
+    }
+
+    .aln-fila .con {
+        color: var(--verde);
+        font-weight: 600;
+        font-size: .85rem
+    }
+
+    .aln-fila p {
+        margin: 4px 0 0;
+        color: var(--suave);
+        font-size: .93rem
+    }
+
+@keyframes alnIn {
+    from {
+        opacity: 0;
+        transform: translateY(16px)
+    }
+
+    to {
+        opacity: 1;
+        transform: none
+    }
+}
+
+@media (max-width:680px) {
+    .aln-fila {
+        grid-template-columns: 1fr
+    }
+
+        .aln-fila::before {
+            display: none
+        }
+}
+
+@media (prefers-reduced-motion:reduce) {
+    .aln-card, .aln-fila {
+        animation: none;
+        transition: none
+    }
+}
