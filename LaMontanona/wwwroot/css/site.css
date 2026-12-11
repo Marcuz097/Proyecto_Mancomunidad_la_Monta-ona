@@ -3325,8 +3325,8 @@ footer.pie .footer-contacto {
     }
 }
 .pg .pg-logo {
-    width: 62px !important;
-    height: 62px !important;
+    width: 72px !important;
+    height: 72px !important;
     display: block;
     margin-bottom: 14px;
     position: relative;
@@ -3337,3 +3337,19 @@ footer.pie .footer-contacto {
 .pg:hover .pg-logo {
     transform: scale(1.06)
 }
+.ac .ac-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 14px;
+    font-weight: 600;
+    font-size: .86rem;
+    color: var(--verde);
+    text-decoration: none;
+    transition: gap .25s,color .25s
+}
+
+    .ac .ac-link:hover {
+        gap: 11px;
+        color: var(--rio)
+    }
