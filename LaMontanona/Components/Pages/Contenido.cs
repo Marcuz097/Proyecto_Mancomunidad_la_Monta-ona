@@ -3,8 +3,17 @@
 public static class Contenido
 {
     public record Programa(string Icono, string Titulo, string Resumen, string Detalle, string Imagen, string Posicion, string[] Lineas);
+    public static readonly string[] Logos =
+{
+        "/img/programas/01-bosque-biodiversidad.png",
+        "/img/programas/02-restauracion-produccion.png",
+        "/img/programas/03-gobernanza-hidrica.png",
+        "/img/programas/04-turismo-desarrollo-local.png",
+        "/img/programas/05-fortalecimiento-institucional.png"
+    };
 
     public static readonly Programa[] Programas =
+
     {
         new(
             "M12 2L5 11h4l-3 6h12l-3-6h4L12 2zM12 17v5",
@@ -51,5 +60,6 @@ public static class Contenido
             "center",
             ["Sistema de Salvaguarda Ambiental y Social (SSAS)", "Transparencia y rendición de cuentas", "Fortalecimiento organizativo y gobernanza"]
         )
+
     };
 }

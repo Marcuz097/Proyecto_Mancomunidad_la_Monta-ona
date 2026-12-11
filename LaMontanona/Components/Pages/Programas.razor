@@ -23,11 +23,7 @@
 
                 <article class="pg rv @delay">
                     <span class="n">@((i + 1).ToString("D2"))</span>
-                    <div class="ic" aria-hidden="true">
-                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="@p.Icono" />
-                        </svg>
-                    </div>
+                    <img class="pg-logo" src="@Contenido.Logos[i]" alt="" />
                     <h3>@p.Titulo</h3>
                     <p>@p.Resumen</p>
                     <span class="note">PG's involucrados</span>
